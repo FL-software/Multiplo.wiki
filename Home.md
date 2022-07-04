@@ -1,1 +1,1 @@
-Welcome to the Multiplo wiki!
+Plataforma para criação de jogos de tabuleiro customizaveis
