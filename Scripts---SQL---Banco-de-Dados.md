@@ -1,46 +1,46 @@
 Banco:
 
-create database multiplo;
+CREATE DATABASE multiplo;
 
 Tabela Item:
 
-create table multiplo.Item(
-    ID int not null primary key Auto_increment,
-    Nome varchar(20),
-    Descricao varchar(150),
-    Ativo bit not null
+CREATE TABLE multiplo.Item(
+    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Nome VARCHAR(20),
+    Descricao VARCHAR(150),
+    Ativo BIT NOT NULL,
 );
 
 Tabela Jogo:
 
-create table multiplo.Jogo (
-    ID int not null primary key Auto_increment,
-    Nome varchar(20),
-    Descricao varchar(150),
-    Ativo bit not null
+CREATE TABLE multiplo.Jogo (
+    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Nome VARCHAR(20),
+    Descricao VARCHAR(150),
+    Ativo BIT NOT NULL,
 );
 
 Tabela Magia:
 
-create table multiplo.Magia(
-ID int not null primary key Auto_increment,
-Nome varchar(20),
-Descricao varchar(150),
-Ativo bit not null
+CREATE TABLE multiplo.Magia(
+    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Nome VARCHAR(20),
+    Descricao VARCHAR(150),
+    Ativo BIT NOT NULL,
 );
 
 Tabela Menu:
 
-create table multiplo.Menu(
-    ID int not null primary key Auto_increment,
-    Nome varchar(20),
-    Descricao varchar(150),
-    Ativo bit not null
+CREATE TABLE multiplo.Menu(
+    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Nome VARCHAR(20),
+    Descricao VARCHAR(150),
+    Ativo BIT NOT NULL,
 );
 
 Tabela Perfil:
 
-create table multiplo.Perfil(
+CREATE TABLE multiplo.Perfil(
     ID int not null primary key Auto_increment,
     Nome varchar(20),
     Descricao varchar(150),
@@ -49,15 +49,15 @@ create table multiplo.Perfil(
 
 Tabela Regra:
 
-create table multiplo.Regra(
-    ID int not null primary key Auto_increment,
-    Nome varchar(20),
-    Descricao varchar(150),
-    Ativo bit not null,
-    IDJogo int not null
+CREATE TABLE multiplo.Regra(
+    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Nome VARCHAR(20),
+    Descricao VARCHAR(150),
+    Ativo BIT NOT NULL,
+    IDJogo INT NOT NULL
 );
 
-alter table multiplo.Regra
-    add constraint regra_FK_1
-    foreign key (IDJogo)
-    references Jogo(ID);
+ALTER TABLE multiplo.Regra
+    ADD CONSTRAINT regra_FK_1
+    FOREIGN KEY (IDJogo)
+    REFERENCES Jogo(ID);
