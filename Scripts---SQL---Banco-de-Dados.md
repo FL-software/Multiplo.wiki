@@ -20,7 +20,7 @@ Descricao varchar(150),
 Ativo BIT NOT NULL
 );
 
---Tabela Magia:
+Tabela Magia:
 
 create table multiplo.Magia(
 ID int not null primary key Auto_increment,
