@@ -1,8 +1,8 @@
-Banco:
+# Banco:
 
 CREATE DATABASE multiplo;
 
-Tabela Item:
+# Tabela Item:
 
 CREATE TABLE multiplo.Item(
     ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
@@ -11,7 +11,7 @@ CREATE TABLE multiplo.Item(
     Ativo BIT NOT NULL,
 );
 
-Tabela Jogo:
+# Tabela Jogo:
 
 CREATE TABLE multiplo.Jogo (
     ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
@@ -20,7 +20,7 @@ CREATE TABLE multiplo.Jogo (
     Ativo BIT NOT NULL,
 );
 
-Tabela Magia:
+# Tabela Magia:
 
 CREATE TABLE multiplo.Magia(
     ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
@@ -29,7 +29,7 @@ CREATE TABLE multiplo.Magia(
     Ativo BIT NOT NULL,
 );
 
-Tabela Menu:
+# Tabela Menu:
 
 CREATE TABLE multiplo.Menu(
     ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
@@ -38,7 +38,7 @@ CREATE TABLE multiplo.Menu(
     Ativo BIT NOT NULL,
 );
 
-Tabela Perfil:
+# Tabela Perfil:
 
 CREATE TABLE multiplo.Perfil(
     ID int not null primary key Auto_increment,
@@ -47,8 +47,9 @@ CREATE TABLE multiplo.Perfil(
     Ativo bit not null
 );
 
-Tabela Regra:
+# Tabela Regra:
 
+`
 CREATE TABLE multiplo.Regra(
     ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
     Nome VARCHAR(20),
@@ -61,3 +62,4 @@ ALTER TABLE multiplo.Regra
     ADD CONSTRAINT regra_FK_1
     FOREIGN KEY (IDJogo)
     REFERENCES Jogo(ID);
+`
