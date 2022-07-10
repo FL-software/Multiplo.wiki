@@ -4,6 +4,23 @@
 CREATE DATABASE multiplo;
 ```
 
+# Tabela Historia:
+
+```
+CREATE TABLE multiplo.Historia(
+    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Nome VARCHAR(20),
+    Descricao VARCHAR(150),
+    Ativo BIT NOT NULL,
+    IDCenario INT NOT NULL
+);
+
+ALTER TABLE multiplo.Historia
+    ADD CONSTRAINT historia
+    FOREIGN KEY (IDCenario)
+    REFERENCES Cenario(ID);
+```
+
 # Tabela Item:
 
 ```
