@@ -74,9 +74,11 @@ ALTER TABLE multiplo.Regra
     ADD CONSTRAINT regra_FK_1
     FOREIGN KEY (IDJogo)
     REFERENCES Jogo(ID);
+```
 
 # Tabela Personagem:
 
+```
 create table multiplo.Personagem(
  ID int not null primary key Auto_increment,
  Nome varchar(20),
