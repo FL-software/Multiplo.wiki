@@ -4,6 +4,40 @@
 CREATE DATABASE multiplo;
 ```
 
+# Tabela Capitulo:
+
+```
+CREATE TABLE multiplo.Capitulo(
+    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Nome VARCHAR(20),
+    Descricao VARCHAR(150),
+    Ativo BIT NOT NULL,
+    IDHistoria INT NOT NULL
+);
+
+ALTER TABLE multiplo.Capitulo
+    ADD CONSTRAINT capitulo_FK_1
+    FOREIGN KEY (IDHistoria )
+    REFERENCES Historia(ID);
+```
+
+# Tabela Cenario:
+
+```
+CREATE TABLE multiplo.Cenario(
+    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Nome VARCHAR(20),
+    Descricao VARCHAR(150),
+    Ativo BIT NOT NULL,
+    IDJogo INT NOT NULL
+);
+
+ALTER TABLE multiplo.Cenario
+    ADD CONSTRAINT cenario_FK_1
+    FOREIGN KEY (IDJogo)
+    REFERENCES Jogo(ID);
+```
+
 # Tabela Historia:
 
 ```
@@ -16,7 +50,7 @@ CREATE TABLE multiplo.Historia(
 );
 
 ALTER TABLE multiplo.Historia
-    ADD CONSTRAINT historia
+    ADD CONSTRAINT historia_FK_1
     FOREIGN KEY (IDCenario)
     REFERENCES Cenario(ID);
 ```
@@ -65,6 +99,24 @@ CREATE TABLE multiplo.Menu(
 );
 ```
 
+# Tabela Partida:
+
+```
+CREATE TABLE multiplo.Partida(
+    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Nome VARCHAR(20),
+    Descricao VARCHAR(150),
+    Ativo BIT NOT NULL,
+    IDJogo INT NOT NULL
+);
+
+ALTER TABLE multiplo.Partida
+    ADD CONSTRAINT partida_FK_1
+    FOREIGN KEY (IDJogo)
+    REFERENCES Jogo(ID);
+
+```
+
 # Tabela Perfil:
 
 ```
@@ -80,13 +132,14 @@ CREATE TABLE multiplo.Perfil(
 
 ```
 CREATE TABLE multiplo.Personagem(
- ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
- Nome VARCHAR(20),
- Descricao VARCHAR(150),
- Imagem VARCHAR(15),
- Tipo VARCHAR(30),
- Faccao VARCHAR(30),
- Ativo BIT NOT NULL );
+    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Nome VARCHAR(20),
+    Descricao VARCHAR(150),
+    Imagem VARCHAR(15),
+    Tipo VARCHAR(30),
+    Faccao VARCHAR(30),
+    Ativo BIT NOT NULL 
+);
 ```
 
 # Tabela Regra:
@@ -106,42 +159,6 @@ ALTER TABLE multiplo.Regra
     REFERENCES Jogo(ID);
 ```
 
-# Tabela Cenario:
-
-```
-CREATE TABLE multiplo.Cenario(
-    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
-    Nome VARCHAR(20),
-    Descricao VARCHAR(150),
-    Ativo BIT NOT NULL,
-    IDJogo INT NOT NULL
-);# MySQL returned an empty result set (i.e. zero rows).
-
-
-ALTER TABLE multiplo.Cenario
-    ADD CONSTRAINT cenario_FK_1
-    FOREIGN KEY (IDJogo)
-    REFERENCES Jogo(ID);# MySQL returned an empty result set (i.e. zero rows).
-
-```
-# Tabela Partida:
-
-```
-CREATE TABLE multiplo.Partida(
-    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
-    Nome VARCHAR(20),
-    Descricao VARCHAR(150),
-    Ativo BIT NOT NULL,
-    IDJogo INT NOT NULL
-);
-
-
-ALTER TABLE multiplo.Partida
-    ADD CONSTRAINT partida_FK_1
-    FOREIGN KEY (IDJogo)
-    REFERENCES Jogo(ID);# MySQL returned an empty result set (i.e. zero rows).
-
-```
 # Tabela Tabuleiro:
 
 ```
@@ -153,65 +170,8 @@ CREATE TABLE multiplo.Tabuleiro(
     IDJogo INT NOT NULL
 );
 
-
 ALTER TABLE multiplo.Tabuleiro
     ADD CONSTRAINT tabuleiro_FK_1
     FOREIGN KEY (IDJogo)
     REFERENCES Jogo(ID);
-
-```
-
-# Tabela Cenario:
-
-```
-CREATE TABLE multiplo.Cenario(
-    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
-    Nome VARCHAR(20),
-    Descricao VARCHAR(150),
-    Ativo BIT NOT NULL,
-    IDJogo INT NOT NULL
-);# MySQL returned an empty result set (i.e. zero rows).
-
-
-ALTER TABLE multiplo.Cenario
-    ADD CONSTRAINT cenario_FK_1
-    FOREIGN KEY (IDJogo)
-    REFERENCES Jogo(ID);# MySQL returned an empty result set (i.e. zero rows).
-
-```
-# Tabela Partida:
-
-```
-CREATE TABLE multiplo.Partida(
-    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
-    Nome VARCHAR(20),
-    Descricao VARCHAR(150),
-    Ativo BIT NOT NULL,
-    IDJogo INT NOT NULL
-);
-
-
-ALTER TABLE multiplo.Partida
-    ADD CONSTRAINT partida_FK_1
-    FOREIGN KEY (IDJogo)
-    REFERENCES Jogo(ID);# MySQL returned an empty result set (i.e. zero rows).
-
-```
-# Tabela Tabuleiro:
-
-```
-CREATE TABLE multiplo.Tabuleiro(
-    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
-    Nome VARCHAR(20),
-    Descricao VARCHAR(150),
-    Ativo BIT NOT NULL,
-    IDJogo INT NOT NULL
-);
-
-
-ALTER TABLE multiplo.Tabuleiro
-    ADD CONSTRAINT tabuleiro_FK_1
-    FOREIGN KEY (IDJogo)
-    REFERENCES Jogo(ID);
-
 ```
