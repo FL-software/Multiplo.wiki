@@ -1,8 +1,8 @@
---Banco:
+Banco:
 
 create database multiplo;
 
---Tabela Jogo:
+Tabela Jogo:
 
 create table multiplo.Jogo (
 ID int not null primary key Auto_increment,
@@ -11,7 +11,7 @@ Descricao varchar(150),
 Ativo BIT NOT NULL
 );
 
---Tabela Item:
+Tabela Item:
 
 create table multiplo.Item(
 ID int not null primary key Auto_increment,
@@ -29,7 +29,7 @@ Descricao varchar(150),
 Ativo BIT NOT NULL
 );
 
---Tabela Menu:
+Tabela Menu:
 
 create table multiplo.Menu(
 ID int not null primary key Auto_increment,
@@ -38,7 +38,7 @@ Descricao varchar(150),
 Ativo BIT NOT NULL
 );
 
---Tabela Perfil:
+Tabela Perfil:
 
 create table multiplo.Perfil(
 ID int not null primary key Auto_increment,
