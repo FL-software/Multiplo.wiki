@@ -49,10 +49,15 @@ Ativo bit not null
 
 Tabela Regra:
 
-create table multiplo.Perfil(
+create table multiplo.Regra(
 ID int not null primary key Auto_increment,
 Nome varchar(20),
 Descricao varchar(150),
 Ativo bit not null,
 IDJogo int not null
 );
+
+alter table multiplo.Regra
+    add constraint regra_FK_1
+    foreign key (IDJogo)
+    references Jogo(ID);
