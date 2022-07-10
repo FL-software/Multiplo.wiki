@@ -4,6 +4,23 @@
 CREATE DATABASE multiplo;
 ```
 
+# Tabela Capitulo:
+
+```
+CREATE TABLE multiplo.Capitulo(
+    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Nome VARCHAR(20),
+    Descricao VARCHAR(150),
+    Ativo BIT NOT NULL,
+    IDHistoria INT NOT NULL
+);
+
+ALTER TABLE multiplo.Capitulo
+    ADD CONSTRAINT capitulo_FK_1
+    FOREIGN KEY (IDHistoria )
+    REFERENCES Historia(ID);
+```
+
 # Tabela Historia:
 
 ```
@@ -16,7 +33,7 @@ CREATE TABLE multiplo.Historia(
 );
 
 ALTER TABLE multiplo.Historia
-    ADD CONSTRAINT historia
+    ADD CONSTRAINT historia_FK_1
     FOREIGN KEY (IDCenario)
     REFERENCES Cenario(ID);
 ```
