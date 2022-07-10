@@ -59,6 +59,19 @@ CREATE TABLE multiplo.Perfil(
 );
 ```
 
+# Tabela Personagem:
+
+```
+create table multiplo.Personagem(
+ ID int not null primary key Auto_increment,
+ Nome varchar(20),
+ Descricao varchar(150),
+ Imagem varchar(15),
+ Tipo varchar(30),
+ Faccao varchar(30),
+ Ativo BIT NOT NULL );
+```
+
 # Tabela Regra:
 
 ```
@@ -74,17 +87,4 @@ ALTER TABLE multiplo.Regra
     ADD CONSTRAINT regra_FK_1
     FOREIGN KEY (IDJogo)
     REFERENCES Jogo(ID);
-```
-
-# Tabela Personagem:
-
-```
-create table multiplo.Personagem(
- ID int not null primary key Auto_increment,
- Nome varchar(20),
- Descricao varchar(150),
- Imagem varchar(15),
- Tipo varchar(30),
- Faccao varchar(30),
- Ativo BIT NOT NULL );
 ```
