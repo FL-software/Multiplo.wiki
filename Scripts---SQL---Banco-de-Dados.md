@@ -52,7 +52,7 @@ CREATE TABLE multiplo.Menu(
 
 ```
 CREATE TABLE multiplo.Perfil(
-    ID int not null primary key Auto_increment,
+    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
     Nome varchar(20),
     Descricao varchar(150),
     Ativo bit not null
@@ -62,13 +62,13 @@ CREATE TABLE multiplo.Perfil(
 # Tabela Personagem:
 
 ```
-create table multiplo.Personagem(
- ID int not null primary key Auto_increment,
- Nome varchar(20),
- Descricao varchar(150),
- Imagem varchar(15),
- Tipo varchar(30),
- Faccao varchar(30),
+CREATE TABLE multiplo.Personagem(
+ ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+ Nome VARCHAR(20),
+ Descricao VARCHAR(150),
+ Imagem VARCHAR(15),
+ Tipo VARCHAR(30),
+ Faccao VARCHAR(30),
  Ativo BIT NOT NULL );
 ```
 
