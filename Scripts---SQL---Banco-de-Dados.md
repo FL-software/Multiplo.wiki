@@ -9,8 +9,8 @@ CREATE DATABASE multiplo;
 ```
 CREATE TABLE multiplo.Capitulo(
     ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
-    Nome VARCHAR(20),
-    Descricao VARCHAR(150),
+    Titulo VARCHAR(20),
+    Texto VARCHAR(150),
     Ativo BIT NOT NULL,
     IDHistoria INT NOT NULL
 );
