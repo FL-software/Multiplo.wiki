@@ -4,6 +4,27 @@
 CREATE DATABASE multiplo;
 ```
 
+# Tabela Acesso:
+
+```
+CREATE TABLE multiplo.Acesso(
+    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Ativo BIT NOT NULL,
+    IDPerfil INT NOT NULL,
+    IDMenu INT NOT NULL
+);
+
+ALTER TABLE multiplo.Acesso
+    ADD CONSTRAINT acesso_FK_1
+    FOREIGN KEY (IDPerfil)
+    REFERENCES Perfil(ID);
+
+ALTER TABLE multiplo.Acesso
+    ADD CONSTRAINT acesso_FK_2
+    FOREIGN KEY (IDMenu)
+    REFERENCES Menu(ID);
+```
+
 # Tabela Capitulo:
 
 ```
