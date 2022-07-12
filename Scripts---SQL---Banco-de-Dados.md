@@ -191,3 +191,21 @@ ALTER TABLE multiplo.Tabuleiro
     FOREIGN KEY (IDJogo)
     REFERENCES Jogo(ID);
 ```
+
+# Tabela Usuario:
+
+```
+CREATE TABLE multiplo.Usuario(
+    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Nome VARCHAR(20),
+    Login VARCHAR(150),
+    Senha VARCHAR(150),
+    Ativo BIT NOT NULL,
+    IDPerfil INT NOT NULL
+);
+
+ALTER TABLE multiplo.Usuario
+    ADD CONSTRAINT usuario_FK_1
+    FOREIGN KEY (IDPerfil)
+    REFERENCES Perfil(ID);
+```
