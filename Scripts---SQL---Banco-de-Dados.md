@@ -17,7 +17,7 @@ CREATE TABLE multiplo.Capitulo(
 
 ALTER TABLE multiplo.Capitulo
     ADD CONSTRAINT capitulo_FK_1
-    FOREIGN KEY (IDHistoria )
+    FOREIGN KEY (IDHistoria)
     REFERENCES Historia(ID);
 ```
 
@@ -140,6 +140,22 @@ CREATE TABLE multiplo.Personagem(
     Faccao VARCHAR(30),
     Ativo BIT NOT NULL 
 );
+```
+# Tabela Posicao:
+
+```
+CREATE TABLE multiplo.Posicao(
+    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    X INT,
+    Y INT,
+    Ativo BIT NOT NULL,
+    IDTabuleiro INT NOT NULL
+);
+
+ALTER TABLE multiplo.Posicao
+    ADD CONSTRAINT posicao_FK_1
+    FOREIGN KEY (IDTabuleiro)
+    REFERENCES Tabuleiro(ID);
 ```
 
 # Tabela Regra:
