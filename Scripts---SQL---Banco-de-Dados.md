@@ -87,6 +87,27 @@ CREATE TABLE multiplo.Item(
 );
 ```
 
+# Tabela MagiaJogo:
+
+```
+CREATE TABLE multiplo.ItemJogo(
+    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Ativo BIT NOT NULL,
+    IDItem INT NOT NULL,
+    IDJogo INT NOT NULL
+);
+
+ALTER TABLE multiplo.ItemJogo
+    ADD CONSTRAINT itemaJogo_FK_1
+    FOREIGN KEY (IDItem)
+    REFERENCES Item(ID);
+
+ALTER TABLE multiplo.ItemJogo
+    ADD CONSTRAINT itemJogo_FK_2
+    FOREIGN KEY (IDJogo)
+    REFERENCES Jogo(ID);
+```
+
 # Tabela Jogo:
 
 ```
@@ -107,6 +128,27 @@ CREATE TABLE multiplo.Magia(
     Descricao VARCHAR(150),
     Ativo BIT NOT NULL,
 );
+```
+
+# Tabela MagiaJogo:
+
+```
+CREATE TABLE multiplo.MagiaJogo(
+    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Ativo BIT NOT NULL,
+    IDMagia INT NOT NULL,
+    IDJogo INT NOT NULL
+);
+
+ALTER TABLE multiplo.MagiaJogo
+    ADD CONSTRAINT magiaJogo_FK_1
+    FOREIGN KEY (IDMagia)
+    REFERENCES Magia(ID);
+
+ALTER TABLE multiplo.MagiaJogo
+    ADD CONSTRAINT magiaJogo_FK_2
+    FOREIGN KEY (IDJogo)
+    REFERENCES Jogo(ID);
 ```
 
 # Tabela Menu:
