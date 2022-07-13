@@ -177,7 +177,27 @@ ALTER TABLE multiplo.Partida
     ADD CONSTRAINT partida_FK_1
     FOREIGN KEY (IDJogo)
     REFERENCES Jogo(ID);
+```
 
+# Tabela Participacao:
+
+```
+CREATE TABLE multiplo.Participacao(
+    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Ativo BIT NOT NULL,
+    IDPersonagemUsuarioINT NOT NULL,
+    IDPartidaINT NOT NULL
+);
+
+ALTER TABLE multiplo.Participacao
+    ADD CONSTRAINT participacao_FK_1
+    FOREIGN KEY (IDPersonagemUsuario)
+    REFERENCES PersonagemUsuario(ID);
+
+ALTER TABLE multiplo.Participacao
+    ADD CONSTRAINT participacao_FK_2
+    FOREIGN KEY (IDPartida)
+    REFERENCES Partida(ID);
 ```
 
 # Tabela Perfil:
@@ -225,6 +245,7 @@ ALTER TABLE multiplo.PersonagemUsuario
     FOREIGN KEY (IDUsuario)
     REFERENCES Usuario(ID);
 ```
+
 # Tabela Posicao:
 
 ```
