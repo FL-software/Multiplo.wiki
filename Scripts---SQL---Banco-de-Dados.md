@@ -170,7 +170,7 @@ CREATE TABLE multiplo.PersonagemUsuario(
     ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
     Ativo BIT NOT NULL,
     IDPersonagem INT NOT NULL,
-    IDUsuarioINT NOT NULL
+    IDUsuario INT NOT NULL
 );
 
 ALTER TABLE multiplo.PersonagemUsuario
