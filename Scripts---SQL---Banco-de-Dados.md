@@ -185,8 +185,8 @@ ALTER TABLE multiplo.Partida
 CREATE TABLE multiplo.Participacao(
     ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
     Ativo BIT NOT NULL,
-    IDPersonagemUsuarioINT NOT NULL,
-    IDPartidaINT NOT NULL
+    IDPersonagemUsuario INT NOT NULL,
+    IDPartida INT NOT NULL
 );
 
 ALTER TABLE multiplo.Participacao
