@@ -162,6 +162,27 @@ CREATE TABLE multiplo.Personagem(
     Ativo BIT NOT NULL 
 );
 ```
+
+# Tabela PersonagemUsuario:
+
+```
+CREATE TABLE multiplo.PersonagemUsuario(
+    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Ativo BIT NOT NULL,
+    IDPersonagem INT NOT NULL,
+    IDUsuarioINT NOT NULL
+);
+
+ALTER TABLE multiplo.PersonagemUsuario
+    ADD CONSTRAINT personagemUsuario_FK_1
+    FOREIGN KEY (IDPersonagem)
+    REFERENCES Personagem(ID);
+
+ALTER TABLE multiplo.PersonagemUsuario
+    ADD CONSTRAINT personagemUsuario_FK_2
+    FOREIGN KEY (IDUsuario)
+    REFERENCES Usuario(ID);
+```
 # Tabela Posicao:
 
 ```
