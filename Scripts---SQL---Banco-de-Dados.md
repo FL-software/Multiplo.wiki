@@ -146,7 +146,7 @@ CREATE TABLE multiplo.Item(
 );
 ```
 
-# Tabela MagiaJogo:
+# Tabela ItemJogo:
 
 ```
 CREATE TABLE multiplo.ItemJogo(
