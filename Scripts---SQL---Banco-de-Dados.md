@@ -246,6 +246,27 @@ ALTER TABLE multiplo.PersonagemUsuario
     REFERENCES Usuario(ID);
 ```
 
+# Tabela Participacao:
+
+```
+CREATE TABLE multiplo.PersonagemPosicao(
+    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Ativo BIT NOT NULL,
+    IDPersonagemUsuario INT NOT NULL,
+    IDPosicao INT NOT NULL
+);
+
+ALTER TABLE multiplo.PersonagemPosicao
+    ADD CONSTRAINT personagemPosicao_FK_1
+    FOREIGN KEY (IDPersonagemUsuario)
+    REFERENCES PersonagemUsuario(ID);
+
+ALTER TABLE multiplo.PersonagemPosicao
+    ADD CONSTRAINT personagemPosicao_FK_2
+    FOREIGN KEY (IDPosicao)
+    REFERENCES Posicao(ID);
+```
+
 # Tabela Posicao:
 
 ```
