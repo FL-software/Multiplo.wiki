@@ -103,7 +103,7 @@ CREATE TABLE multiplo.Inventario(
     ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
     Ativo BIT NOT NULL,
     IDPersonagemUsuario INT NOT NULL,
-    IDPartida INT NOT NULL
+    IDItem INT NOT NULL
 );
 
 ALTER TABLE multiplo.Inventario
@@ -113,8 +113,8 @@ ALTER TABLE multiplo.Inventario
 
 ALTER TABLE multiplo.Inventario
     ADD CONSTRAINT inventatio_FK_2
-    FOREIGN KEY (IDItens)
-    REFERENCES Itens(ID);
+    FOREIGN KEY (IDItem)
+    REFERENCES Item(ID);
 ```
 # Tabela Item:
 
