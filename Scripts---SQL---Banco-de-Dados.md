@@ -25,6 +25,27 @@ ALTER TABLE multiplo.Acesso
     REFERENCES Menu(ID);
 ```
 
+# Tabela Aliado:
+
+```
+CREATE TABLE multiplo.Aliado(
+    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Ativo BIT NOT NULL,
+    IDPersonagemUsuarioA INT NOT NULL,
+    IDPersonagemUsuarioB INT NOT NULL
+);
+
+ALTER TABLE multiplo.Aliado
+    ADD CONSTRAINT aliado_FK_1
+    FOREIGN KEY (IDPersonagemUsuarioA)
+    REFERENCES PersonagemUsuario(ID);
+
+ALTER TABLE multiplo.Aliado
+    ADD CONSTRAINT aliado_FK_2
+    FOREIGN KEY (IDPersonagemUsuarioB)
+    REFERENCES PersonagemUsuario(ID);
+```
+
 # Tabela Capitulo:
 
 ```
