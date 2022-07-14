@@ -79,7 +79,26 @@ ALTER TABLE multiplo.Cenario
     FOREIGN KEY (IDJogo)
     REFERENCES Jogo(ID);
 ```
+# Tabela Grimório:
 
+```
+CREATE TABLE multiplo.Grimorio(
+    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Ativo BIT NOT NULL,
+    IDPersonagemUsuario INT NOT NULL,
+    IDMagia INT NOT NULL
+);
+
+ALTER TABLE multiplo.Grimorio
+    ADD CONSTRAINT grimorio_FK_1
+    FOREIGN KEY (IDPersonagemUsuario)
+    REFERENCES PersonagemUsuario(ID);
+
+ALTER TABLE multiplo.Grimorio
+    ADD CONSTRAINT grimorio_FK_2
+    FOREIGN KEY (IDMagia)
+    REFERENCES Magia(ID);
+```
 # Tabela Historia:
 
 ```
