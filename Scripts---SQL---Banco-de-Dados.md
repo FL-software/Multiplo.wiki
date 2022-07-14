@@ -96,7 +96,26 @@ ALTER TABLE multiplo.Historia
     FOREIGN KEY (IDCenario)
     REFERENCES Cenario(ID);
 ```
+# Tabela Inventário:
 
+```
+CREATE TABLE multiplo.Inventario(
+    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Ativo BIT NOT NULL,
+    IDPersonagemUsuario INT NOT NULL,
+    IDPartida INT NOT NULL
+);
+
+ALTER TABLE multiplo.Inventario
+    ADD CONSTRAINT inventario_FK_1
+    FOREIGN KEY (IDPersonagemUsuario)
+    REFERENCES PersonagemUsuario(ID);
+
+ALTER TABLE multiplo.Inventario
+    ADD CONSTRAINT inventatio_FK_2
+    FOREIGN KEY (IDItens)
+    REFERENCES Itens(ID);
+```
 # Tabela Item:
 
 ```
