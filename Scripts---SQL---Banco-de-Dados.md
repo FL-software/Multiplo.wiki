@@ -79,6 +79,7 @@ ALTER TABLE multiplo.Cenario
     FOREIGN KEY (IDJogo)
     REFERENCES Jogo(ID);
 ```
+
 # Tabela Grimório:
 
 ```
@@ -99,6 +100,7 @@ ALTER TABLE multiplo.Grimorio
     FOREIGN KEY (IDMagia)
     REFERENCES Magia(ID);
 ```
+
 # Tabela Historia:
 
 ```
@@ -115,6 +117,7 @@ ALTER TABLE multiplo.Historia
     FOREIGN KEY (IDCenario)
     REFERENCES Cenario(ID);
 ```
+
 # Tabela Inventário:
 
 ```
@@ -135,6 +138,7 @@ ALTER TABLE multiplo.Inventario
     FOREIGN KEY (IDItem)
     REFERENCES Item(ID);
 ```
+
 # Tabela Item:
 
 ```
@@ -176,6 +180,25 @@ CREATE TABLE multiplo.Jogo (
     Descricao VARCHAR(150),
     Ativo BIT NOT NULL,
 );
+```
+
+# Tabela Log:
+
+```
+CREATE TABLE multiplo.Log(
+    ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    Acao VARCHAR(20),
+    Descricao VARCHAR(150),
+    DataAcao VARCHAR(20),
+    Entidade VARCHAR(20),
+    Chave VARCHAR(20),
+    IDUsuario INT NOT NULL
+);
+
+ALTER TABLE multiplo.Log
+    ADD CONSTRAINT log_FK_1
+    FOREIGN KEY (IDUsuario)
+    REFERENCES Cenario(ID);
 ```
 
 # Tabela Magia:
