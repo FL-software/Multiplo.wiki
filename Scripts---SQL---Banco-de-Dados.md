@@ -188,7 +188,7 @@ CREATE TABLE multiplo.Jogo (
 CREATE TABLE multiplo.Log(
     ID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
     Acao VARCHAR(20),
-    Descricao VARCHAR(150),
+    Descricao VARCHAR(1000),
     DataAcao VARCHAR(20),
     Entidade VARCHAR(20),
     Chave VARCHAR(20),
